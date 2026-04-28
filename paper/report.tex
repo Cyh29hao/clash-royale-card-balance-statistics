@@ -1,0 +1,393 @@
+% report.tex
+\documentclass[10pt]{article}
+\usepackage{ctex}          % 支持中文
+\usepackage[a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{setspace}
+\doublespacing
+
+\title{\heiti 基于概率统计的《皇室战争》手游卡牌平衡性建模分析}
+\author{}
+\date{}
+
+\begin{document}
+
+% 标题页
+\begin{center}
+    \LARGE\textbf{基于概率统计的《皇室战争》手游卡牌平衡性建模分析} \\
+    \vspace{1em}
+    \large ——课程大作业：概率论与数理统计 \\
+    \vspace{2em}
+    \normalsize
+    姓名：陈云海 \\
+    学号：已隐去（公开版） \\
+    日期：2025年12月27日
+\end{center}
+
+\section*{一、摘要}
+
+本报告是对《皇室战争》手游的基于真实数据的统计学分析，研究话题为“\textbf{卡牌强度与卡牌稳定性的相关性}”，正文长度为8页。
+
+通过严谨的数据爬取、概率建模与统计推断，我得出核心结论：\textbf{当前《皇室战争》游戏版本中，“卡牌平均强度”与“卡牌表现波动性”之间存在弱正向关联。}
+
+最后，我进行了一些对该结论的进一步分析，这些分析为当前游戏版本的平衡性分析提供了量化依据，也为玩家选择博弈性或稳定性卡牌进行游戏提供了数据依据参考。
+
+\textbf{关键词：~皇室战争~~游戏平衡性~~随机变量的分布、独立性与相关系数~~大数定律~~假设检验} 
+
+\section*{二、引言：从游戏现象到科学问题}
+
+《皇室战争》（Clash Royale）是由 Supercell 开发的一款实时策略类对战手游，其核心玩法为 “ 1v1 对称公平竞技 ”。每位玩家在赛前构建一个包含 8 张卡牌的卡组，并在比赛中合理消耗“圣水”资源，在己方半场部署单位、释放法术或建造建筑，目标是摧毁对方的公主塔和国王塔。每局比赛以摧毁更多塔为目标，若平局则进入加时赛，先破塔者胜。由于双方初始条件完全一致，胜负高度依赖于战术预判、卡牌协同与临场反应，这使得该游戏成为研究“策略博弈”的理想对象。
+
+卡牌与卡组选择是每一个《皇室战争》玩家的必修课。在选择卡牌时，\textbf{卡牌的强度与稳定性}是两个主要的考虑维度，也是玩家始终特别关心的话题。理想情况下，\textbf{卡牌的强度与稳定性二者不应兼得}，否则会有“版本毒瘤”破坏游戏环境：其强势且稳定，通吃一切其他套路，会导致卡组同质化，游戏多样性乐趣丧失。
+
+因此，以下是每一个《皇室战争》玩家会关心的\textbf{几个重要问题： 当前版本是否真的存在“卡牌越强则越不稳定”的理想规律？如若存在，这一规律的程度如何？如若不存在，那些强而稳定的“版本毒瘤”有哪些？这一规律对于游戏的平衡性调整、玩家的选卡策略有何影响？}
+
+为解决这些重要问题，我们提出可量化的\textbf{一个核心问题： 在当前版本的《皇室战争》中，卡牌的平均强度 $X_i$ 与其表现波动性 $Y_i$ 是否存在正相关性，程度如何？}
+
+如果答案是肯定的，则说明游戏具有“石头剪刀布”式的非传递性机制——即没有绝对无敌的组合，只有相互克制的关系链；反之，则说明当前版本可能存在“强势且稳定的版本毒瘤卡牌”现象。我们也可以通过相关性的强弱，对当前版本的平衡性与可玩性作出基于真实数据的合理评价。
+
+本报告将围绕 \textbf{“核心问题”} 展开，利用概率论与数理统计方法，建立从数据采集到模型推断的完整分析链条，从而解决这些 \textbf{“重要问题”} 。
+
+\section*{三、研究目标与思路框架}
+
+我们的研究目标是验证以下假设：
+
+\begin{itemize}
+  \item \textbf{原假设 $H_0$:} $\rho_w <= 0$，即卡牌强度与风险无相关性或负相关（意味着很可能存在一些低风险高收益的“版本毒瘤”卡，游戏环境有待提升）；
+  \item \textbf{备择假设 $H_1$:} $\rho_w > 0$，即卡牌强度与风险正相关（意味着越强势的卡普遍越不稳定，稳定的卡牌胜率较低但是对阵各类对手都有一战之力，游戏环境平衡良好）。
+\end{itemize}
+
+为达成该目标，我们设计了如下四步流程：
+
+\begin{enumerate}
+  \item \textbf{数据获取}：爬取真实对战数据；
+  \item \textbf{指标构建}：定义 $X_i$（平均胜率）、$Y_i$（胜率方差）；
+  \item \textbf{加权统计}：引入总对战场次作为权重，计算加权协方差与相关系数；
+  \item \textbf{结果解释}：结合图表与典型卡牌案例，得出结论。
+\end{enumerate}
+
+整个过程严格遵循统计建模逻辑：\textbf{问题 → 数据 → 模型 → 推断 → 决策}。
+
+\section*{四、数据来源与采集方法}
+
+本研究所用数据来自国际权威平台 \texttt{royaleapi.com}，该网站长期追踪全球玩家的真实对战记录，涵盖段位排名、卡组热度、胜率表现等多维度信息。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/yulan2.png}
+\caption{royaleapi网站界面}
+\end{figure}
+
+我们聚焦于“终极冠军联赛”段位（Top Ranked），时间范围为最近七天（\texttt{time=7d}），确保数据反映当前主流环境。此段位玩家已掌握基本技巧，减少了新手操作误差带来的噪声干扰。数据爬取时间为2025.12.25傍晚。
+
+\subsection*{4.1 爬虫技术实现}
+
+通过 Python 编写的自动化脚本，使用 \texttt{Selenium} 模拟浏览器行为，规避反爬机制，逐个访问每张卡牌的对抗详情页：
+
+\begin{center}
+\texttt{https://royaleapi.com/card/\{name\}/matchup?grid=1}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/yulan1.png}
+\caption{单张卡牌对抗详情页界面（以绿林团伙为例）}
+\end{figure}
+
+对于每个卡牌页面，解析 HTML 中的关键元素：
+\begin{itemize}
+  \item \texttt{.win}：己方使用该卡时的胜率（如 75 表示 75\%）（由于网站只提供精确到小数点后两位的胜率，所以各组卡牌对决的显示胜率均与实际情况存在±0.5\%的误差，这是不可避免的；为了简化分析，我们在分析时不再考虑这一误差。）
+  \item \texttt{.sample\_size}：该对决样本量（即对战场次）
+\end{itemize}
+
+最终成功采集 \textbf{168} 张卡牌的数据，合计超过 \textbf{8,000,000} 条单卡间原始对战数据记录。该样本量是一个极大的数目，符合运用\textbf{大数定律}的条件，为后续运用数理统计知识统计分析提供了强大支撑。
+
+\subsection*{4.2 数据清洗与聚合}
+
+对原始数据进行清洗后，按卡牌分组，计算两个关键指标：
+
+- 平均胜率 $X_i = \frac{\sum_j w_{ij} p_{ij}}{\sum_j w_{ij}}$
+- 胜率方差 $Y_i = \frac{\sum_j w_{ij} (p_{ij} - X_i)^2}{\sum_j w_{ij}}$
+
+其中 $w_{ij}$ 为第 $i$ 张卡对阵第 $j$ 类对手的对战场次。
+
+\section*{五、统计建模与分析方法}
+
+本节是全文的核心部分，我们将系统阐述如何从原始观测值构建随机变量 $X$ 和 $Y$，并进行相关性检验。
+
+\subsection*{5.1 随机变量定义与分布理解}
+
+设共有 $n$ 张卡牌，每张卡 $i$ 视为一次抽样单元，其对应的 $(X_i, Y_i)$ 构成二维样本点集 \{ $(X_1, Y_1)$ , $(X_2, Y_2)$, ... $(X_n, Y_n)$ \}. $ n = 168;  i = 1, 2, 3,...n-1, n.$
+
+- $X_i$ 表示卡牌 $i$ 的平均胜率，是其真实强度 $\mu_X^{(i)}$ 的估计量；
+- $Y_i$ 表示该卡在不同对手面前的表现波动程度，是其风险水平的度量。
+
+\textbf{由于 $X_i$ 本身是一个加权均值，根据大数定律，当 $\sum w_{ij} \to \infty$ 时，$X_i \to \mathbb{E}[P]$，即期望胜率。}
+
+因此，我们可以认为 $X_i$ 是总体参数的可靠估计。同理可得 $Y_i$ 也是总体参数的可靠估计。
+
+\subsection*{5.2 加权相关系数的必要性}
+
+直接计算皮尔逊相关系数会面临一个重要偏差：并非所有卡牌都同等流行。例如，“火球”“万箭齐发”出场逾百万次，而“符文巨人”仅千余次。若简单地以“每张卡”为单位参与相关性计算，相当于赋予冷门卡与主流卡相同的影响力，这违背现实意义。
+
+为解决这一问题，我们必须认识到：\textbf{真正的独立事件是“每一次对战”，而不是“每一张卡”本身。}因此，\textbf{我们应让每个“对战实例”在统计中具有等效力}。
+
+为此，我们引入 \textbf{加权皮尔逊相关系数}，其中权重 $w_i = \text{Total\_Battles}_i$ 表示第 $i$ 张卡的总对战场次。
+
+\subsection*{5.3 加权统计量定义}
+
+定义加权均值：
+$$
+\bar{X}_w = \frac{\sum_{i=1}^n w_i X_i}{\sum_{i=1}^n w_i}, \quad 
+\bar{Y}_w = \frac{\sum_{i=1}^n w_i Y_i}{\sum_{i=1}^n w_i}
+$$
+
+加权协方差：
+$$
+\mathrm{Cov}_w(X,Y) = \frac{\sum_{i=1}^n w_i (X_i - \bar{X}_w)(Y_i - \bar{Y}_w)}{\sum_{i=1}^n w_i}
+$$
+
+加权方差：
+$$
+\mathrm{Var}_w(X) = \frac{\sum_{i=1}^n w_i (X_i - \bar{X}_w)^2}{\sum_{i=1}^n w_i}, \quad
+\mathrm{Var}_w(Y) = \frac{\sum_{i=1}^n w_i (Y_i - \bar{Y}_w)^2}{\sum_{i=1}^n w_i}
+$$
+
+\textbf{最终得到加权皮尔逊相关系数：}
+$$
+\rho_w = \frac{\mathrm{Cov}_w(X,Y)}{\sqrt{\mathrm{Var}_w(X) \cdot \mathrm{Var}_w(Y)}}
+$$
+
+该公式确保每一个“被使用的对战实例”的统计贡献相等，提升了相关系数的准确性与代表性。
+
+\section*{六、数据分析与可视化呈现}
+
+\subsection*{6.1 散点图展示}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/cr_analysis_plot.png}
+\caption{各卡牌强度与波动性关系图（气泡大小表示总对战场次）}
+\end{figure}
+
+上图为 $(X_i, Y_i)$ 的散点图，横轴表示平均胜率，纵轴表示胜率方差，气泡大小代表该卡的总对战场次；依据 $(X_i, Y_i)$ 关系，将卡牌分为四类：\textbf{High-Risk Power, Stable Performer, Volatile Underdog, Stable Underperformer} （分类标准如5.2所介绍）。
+
+由图直观可见地，标志着“版本毒瘤潜质”的 Stable Performer 是少数，且没有强度-风险关系显著超标的卡牌；标志着“鼓励策略博弈”的其它三种卡牌为绝对多数，以 Stable Underperformer 为最多，其余二者较为均匀，且二者加起来与前者体量相当，这体现了当前游戏版本在卡组稳定性和博弈性间取得了不错的平衡。
+
+\subsection*{6.2 典型卡牌分类汇总}
+
+根据 $X_i > 0.5$ 或 $< 0.5$、$Y_i > \bar{Y}_w$ 或 $< \bar{Y}_w$ （$\bar{Y}_w = 0.001662 $），将卡牌分为四类，并对每类中最有代表性的5至8张卡牌进行列举：
+
+\subsubsection*{1. 高强度且高波动（High-Risk Power， 高手向）}
+此类卡上限高但惧怕反制。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+综合排名 & 卡牌 & $X_i$ & $Y_i$ & 总场次 \\
+\midrule
+1 & 哥布林牢笼（觉醒） & 0.5295 & 0.001955 & 150187 \\
+2 & 绿林团伙 & 0.5234 & 0.002031 & 105048 \\
+3 & 三个火枪手 & 0.5234 & 0.003533 & 138766 \\
+4 & 飞行器 & 0.5233 & 0.003028 & 119841 \\
+5 & 皇家卫队（觉醒） & 0.5174	& 0.002748 & 147863 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{2. 高强度且低波动（Stable Performer， 毒瘤嫌疑）}
+表现稳定且强势，需警惕。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+综合排名 & 卡牌 & $X_i$ & $Y_i$ & 总场次 \\
+\midrule
+1 & 圣水采集器 & 0.5153 & 0.000750 & 198503 \\
+2 & 哥布林飞桶 & 0.5149 & 0.000574 & 872136 \\
+3 & 闪电法术（觉醒） & 0.5129 & 0.000465 & 351178 \\
+4 & 飞龙宝宝（觉醒） & 0.5127 & 0.000985 & 215255 \\
+5 & 黑暗王子 & 0.5111 & 0.000675 & 192640 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{3. 低强度且高波动（Volatile Underdog， 潜力黑马）}
+部分卡牌虽不强但波动大，玩法上有开发空间（如下表中5至8名）；另一部分卡牌高波动的逻辑是“强度过低--胜率过低--热度过低--小样本下波动较大”，实质上其实属于分类4中的需要加强的冷板凳（如下表中1至4名）。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+综合排名 & 卡牌 & $X_i$ & $Y_i$ & 总场次 \\
+\midrule
+1 & 符文巨人 & 0.4240 & 0.014112 & 1470 \\
+2 & 野蛮人小屋 & 0.4524 & 0.011297 & 3116 \\
+3 & 哥布林巨人 & 0.4159 & 0.008310 & 5093 \\
+4 & 雷电飞龙 & 0.4046 & 0.007837 & 4761 \\
+5 & 哥布林钻机 & 0.4728 & 0.002056 & 107497 \\
+6 & 冰雪精灵（觉醒） & 0.4778 & 0.001894 & 68838 \\
+7 & 哥布林诅咒 & 0.4870 &	0.002371 & 58874 \\
+8 & 地震法术 & 0.4892	& 0.002985 & 213965 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsubsection*{4. 低强度且低波动（Stable Underperformer， 冷板凳）}
+表现弱得稳定，建议加强。
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+排名 & 卡牌 & $X_i$ & $Y_i$ & 总场次 \\
+\midrule
+1 & 镜像法术 & 0.4404 & 0.000582 & 75482 \\
+2 & 哥布林飞桶 & 0.4532 & 0.000874 & 167675 \\
+3 & 烟花炮手 & 0.4553 & 0.000722 & 126409 \\
+4 & 瓦基丽武神 & 0.4615 & 0.000694 & 153889 \\
+5 & 烟花炮手（觉醒） & 0.4671 & 0.000795 & 324461 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{七、结论与讨论}
+
+经计算，加权皮尔逊相关系数 $\rho_w = 0.1476$。为检验其显著性，我们采用 置换检验（Permutation Test） 进行推断：
+
+- 原假设 $H_0$: $X_i$ 与 $Y_i$ 无相关性或存在负相关；
+
+- 备择假设 $H_1$: 存在正相关。
+
+具体步骤如下：
+\begin{enumerate}
+  \item 保持 $Y_i$ 序列不变，对 $X_i$ 序列进行随机重排列（即“置换”），模拟零分布；
+  \item 每次置换后重新计算加权相关系数；
+  \item 重复此过程 10,000 次，构建零分布；
+  \item 将实际观测值 $\rho_w = 0.1476$ 与之比较。
+\end{enumerate}
+
+结果显示，在 10,000 次随机置换中，仅有不足 1\% 的模拟样本得到的相关系数大于或等于 0.1476，因此 $p < 0.01$，拒绝原假设。这表明：\textbf{越强的卡牌，其表现越不稳定（即卡牌强度与风险存在正相关性），具有统计显著性}。这一发现验证了《皇室战争》本质上是一个“策略博弈”而非“数值碾压”的游戏。强势卡往往依赖特定战术和操作时机，一旦被对手预判或反制，胜率波动较大；而稳定但强度适中的卡则更适用于固定套路。\textbf{玩家必须理解卡牌克制链、灵活调整打法才能取胜，而不是盲目追求“强势稳定的超模神卡”。}
+
+然而， 这一相关性在统计上虽然显著（单卡对战样本量超过8,000,000，足够大）但强度很低（$\rho_w = 0.1476$），说明\textbf{卡牌强度与卡牌风险呈现的正相关性较弱}。事实上，这体现了游戏平衡团队的克制与精细化：设计团队成功地将“风险/回报”关联控制在一个几乎察觉不到、却方向正确的微妙水平。这既保留了直觉上“卡牌强势则风险应当更高”的游戏性，又避免了“强势卡牌极其剪刀石头布，匹配机制对于胜率的影响显著大于游戏操作水平，导致玩家挫败感；弱势卡牌枯坐冷板凳”极端情况的出现。整体上，还是可以认为卡牌强度与稳定性基本脱钩：这意味着玩家选择卡牌时，强度考虑和稳定性考虑是两个几乎独立的维度，极大地丰富了组卡策略和 meta 的多样性，保障了全过程的精彩游戏体验。所以，\textbf{$\rho_w = 0.1476$的相关系数是一个不错的结果，体现了当前游戏版本在平衡性与可玩性上达到了有机统一。}
+
+值得注意的具体内容是，在当前版本中，部分卡牌如 \textbf{圣水采集器、哥布林飞桶} 表现出“高强度且低风险”的特征——即胜率较高且表现稳定，这类卡有构成所谓 \textbf{“毒瘤卡”} 的可能，长期存在会削弱游戏多样性和竞技深度。\textbf{好在当前游戏版本已经没有胜率超过53\%的强势卡牌，也就意味着不可能存在真的很毒瘤（高收益低风险）的卡牌，证明当前版本游戏较为平衡、百花齐放，是一个不错的版本，这与我以及广大玩家当前的游戏体验相符。}另一方面，像 \textbf{符文巨人、镜像法术} 这类卡牌的整体胜率与登场率均偏低，属于典型的 \textbf{“冷板凳卡”}。它们在高强度对抗中缺乏强度，需要在下个版本中加强。
+
+需要指出的是，本研究的数据全部来自“终极冠军联赛”段位，代表的是全球顶尖业余玩家群体。由于未包含中低端段位数据，我们的分析未能反映大多数普通玩家的真实使用体验。这可能导致对某些卡牌（尤其是新手友好型或娱乐向卡）的评估偏差。事实上，如何在“剔除新手噪声以提升模型纯净度”与“覆盖广泛用户群体以增强结果普适性”之间取得平衡，仍是未来研究中值得深入探讨的问题。
+
+\textbf{综上所述，本报告通过严谨的概率建模与统计推断，揭示了《皇室战争》中“强度—风险”之间的弱正向关联，为游戏平衡性分析提供了量化依据，也为玩家选择博弈性或稳定性卡牌进行游戏提供了数据依据参考。}
+
+\newpage
+
+\section*{附录 A：核心代码截图}
+
+以下为本次研究中使用的部分核心代码片段。
+
+\subsection*{A.1 数据爬取与初步处理}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl1.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl2.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl3.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl4.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl5.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl6.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl7.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/crawl8.png}
+\caption{Selenium 自动化爬取 matchup 数据}
+\end{figure}
+
+\subsection*{A.2 数据处理与绘图}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/analysis1.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/analysis2.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/analysis3.png}
+\caption{加权统计量计算与散点图绘制}
+\end{figure}
+
+\newpage
+
+\section*{附录 B：《皇室战争》各卡牌强度与风险统计一览}
+
+共4列内容，每列依次显示卡牌名称、卡牌强度、卡牌风险、卡牌热度；按卡牌热度降序排列展示全部168张卡牌的数据。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats1.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats2.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats3.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats4.png}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats5.png}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/stats6.png}
+\caption{《皇室战争》各卡牌强度-风险统计一览（按使用热度降序）}
+\end{figure}
+
+\newpage
+
+\section*{附录 C：写在最后}
+
+完成该大作业花了比我预想中更多的时间与精力。数次想要中途放弃，但是实在是出于对于《皇室战争》和概率统计的热情最终坚持了下来，完成了这一份至少看上去挺像那么回事的大作业。
+
+我自认为收益颇丰。不仅极大地锻炼了概率统计问题分析能力，而且加强了综合运用AI能力与个人能力的能力，在实践中初步学习了latex语言，还对《皇室战争》加强了一些版本理解。
+
+虽然《皇室战争》经常出新内容圈钱、平衡性调整与更新不干人事等等，但是这个版本确实不错，没有特别毒瘤的套路，不像之前的部分版本（凰寺战争、小王子战争、烟花战争）那么令人不爽，说明这个游戏不说蒸蒸日上，至少离凉还有很长的距离。毕竟我也断断续续玩了这款游戏好多年，祝福大于批评吧，毕竟这也算是我青春的一个重要回忆了。
+
+最后，感谢陈新兴老师与助教老师在概率统计课程对我的指导与帮助。如有任何问题欢迎指出。
+
+\end{document}

@@ -1,0 +1,169 @@
+﻿Card,Xi_AvgWinRate,Yi_Variance,Total_Battles,Category
+tower-princess,0.4966,0.000238,4016999,Stable Underperformer
+the-log,0.4883,0.000952,1261564,Stable Underperformer
+arrows,0.496,0.000411,1123845,Stable Underperformer
+fireball,0.4969,0.000378,1049567,Stable Underperformer
+barbarian-barrel,0.5149,0.000574,872136,Stable Performer
+skeletons,0.4943,0.000761,855407,Stable Underperformer
+hog-rider,0.4753,0.000585,755144,Stable Underperformer
+mini-pekka-hero,0.5004,0.000477,711339,Stable Performer
+knight-hero,0.4852,0.000372,633255,Stable Underperformer
+ice-spirit,0.4856,0.00084,624558,Stable Underperformer
+musketeer-hero,0.4855,0.000421,582625,Stable Underperformer
+minions,0.5086,0.000481,553665,Stable Performer
+goblin-gang,0.4993,0.000814,532779,Stable Underperformer
+mega-knight-ev1,0.4815,0.000905,532060,Stable Underperformer
+valkyrie-ev1,0.4795,0.000521,527359,Stable Underperformer
+witch-ev1,0.4894,0.000789,509037,Stable Underperformer
+electro-spirit,0.5011,0.001119,494221,High Risk Power
+zap,0.4893,0.000494,487232,Stable Underperformer
+skeleton-barrel-ev1,0.5137,0.001264,465451,High Risk Power
+vines,0.5035,0.000308,446142,Stable Performer
+royal-ghost-ev1,0.5166,0.00134,441307,High Risk Power
+dart-goblin,0.4992,0.000916,440712,Stable Underperformer
+tornado,0.4988,0.000857,426878,Stable Underperformer
+mini-pekka,0.487,0.000549,387800,Stable Underperformer
+lightning,0.5034,0.000679,380630,Stable Performer
+cannon-ev1,0.4876,0.001748,364813,Volatile Underdog
+zap-ev1,0.5129,0.000465,351178,Stable Performer
+electro-wizard,0.4982,0.000774,339314,Stable Underperformer
+balloon,0.5036,0.00097,338694,Stable Performer
+ice-golem,0.5002,0.001,331983,High Risk Power
+firecracker-ev1,0.4671,0.000795,324461,Stable Underperformer
+skeletons-ev1,0.4813,0.000896,323158,Stable Underperformer
+poison,0.4906,0.00079,313179,Stable Underperformer
+tesla-ev1,0.4707,0.001647,300604,Volatile Underdog
+skeleton-army-ev1,0.5154,0.001257,294211,High Risk Power
+miner,0.4772,0.000804,285223,Stable Underperformer
+cannon,0.4819,0.00088,281934,Stable Underperformer
+guards,0.4953,0.000654,271423,Stable Underperformer
+knight,0.4891,0.000758,270802,Stable Underperformer
+dagger-duchess,0.4749,0.000734,266684,Stable Underperformer
+giant-hero,0.5035,0.00078,264679,Stable Performer
+princess,0.4905,0.001734,258118,Volatile Underdog
+rocket,0.4678,0.00167,255675,Volatile Underdog
+bats,0.4827,0.000579,237253,Stable Underperformer
+royal-hogs-ev1,0.5134,0.002156,236937,High Risk Power
+skeleton-army,0.4709,0.000567,234445,Stable Underperformer
+rage,0.497,0.000646,233813,Stable Underperformer
+mortar-ev1,0.5123,0.001209,230928,High Risk Power
+golden-knight,0.5029,0.00112,228972,High Risk Power
+giant-snowball-ev1,0.4952,0.001172,226899,Volatile Underdog
+baby-dragon-ev1,0.5127,0.000985,215255,Stable Performer
+earthquake,0.4892,0.002985,213965,Volatile Underdog
+executioner-ev1,0.49,0.001312,213883,Volatile Underdog
+fire-spirit,0.4913,0.000767,212968,Stable Underperformer
+golem,0.5052,0.001096,208841,High Risk Power
+fisherman,0.508,0.002459,208019,High Risk Power
+sparky,0.501,0.00162,207927,High Risk Power
+skeleton-king,0.5088,0.001469,207047,High Risk Power
+goblin-barrel-ev1,0.4917,0.002352,202638,Volatile Underdog
+bandit,0.5104,0.001325,202572,High Risk Power
+royal-delivery,0.4882,0.001979,198995,Volatile Underdog
+elixir-collector,0.5153,0.00075,198503,Stable Performer
+bowler,0.5168,0.001264,195152,High Risk Power
+wall-breakers-ev1,0.4989,0.001147,195115,Volatile Underdog
+dark-prince,0.5111,0.000675,192640,Stable Performer
+inferno-tower,0.4736,0.001704,192087,Volatile Underdog
+ice-wizard,0.5116,0.00103,190307,High Risk Power
+graveyard,0.5155,0.001482,189282,High Risk Power
+royal-giant-ev1,0.5021,0.003006,187056,High Risk Power
+inferno-dragon-ev1,0.5081,0.001431,181302,High Risk Power
+lumberjack-ev1,0.5021,0.000695,178535,Stable Performer
+battle-ram-ev1,0.5107,0.001465,174459,High Risk Power
+electro-dragon-ev1,0.5028,0.001308,174114,High Risk Power
+zappies,0.5205,0.002051,171222,High Risk Power
+goblin-barrel,0.4532,0.000874,167675,Stable Underperformer
+wizard-ev1,0.4777,0.000606,166018,Stable Underperformer
+knight-ev1,0.4927,0.001201,163028,Volatile Underdog
+prince,0.4888,0.000805,162326,Stable Underperformer
+heal-spirit,0.5159,0.001584,161610,High Risk Power
+boss-bandit,0.4813,0.001127,160687,Volatile Underdog
+valkyrie,0.4615,0.000694,153889,Stable Underperformer
+freeze,0.5028,0.001644,150855,High Risk Power
+goblin-cage-ev1,0.5295,0.001955,150187,High Risk Power
+dart-goblin-ev1,0.4839,0.001602,148236,Volatile Underdog
+royal-recruits-ev1,0.5174,0.002748,147863,High Risk Power
+wall-breakers,0.5083,0.000987,146597,Stable Performer
+mega-minion,0.5096,0.000975,146063,Stable Performer
+suspicious-bush,0.516,0.002362,144831,High Risk Power
+archer-queen,0.5031,0.002215,144284,High Risk Power
+giant,0.5089,0.000956,143313,Stable Performer
+pekka,0.4935,0.001182,141724,Volatile Underdog
+musketeer-ev1,0.4937,0.00114,141156,Volatile Underdog
+three-musketeers,0.5234,0.003533,138766,High Risk Power
+musketeer,0.475,0.000756,136212,Stable Underperformer
+tesla,0.4541,0.001005,135814,Volatile Underdog
+pekka-ev1,0.4914,0.001065,133965,Volatile Underdog
+mighty-miner,0.4865,0.001812,133771,Volatile Underdog
+tombstone,0.5013,0.000863,127357,Stable Performer
+firecracker,0.4553,0.000722,126409,Stable Underperformer
+goblin-hut,0.5038,0.001201,126211,High Risk Power
+bomb-tower,0.5042,0.001135,126154,High Risk Power
+hunter,0.5141,0.002637,123582,High Risk Power
+night-witch,0.4983,0.002894,123126,Volatile Underdog
+flying-machine,0.5233,0.003028,119841,High Risk Power
+magic-archer,0.4947,0.001116,118062,Volatile Underdog
+mother-witch,0.4901,0.000762,116281,Stable Underperformer
+minion-horde,0.4938,0.001264,115632,Volatile Underdog
+archers-ev1,0.4952,0.002594,114161,Volatile Underdog
+inferno-dragon,0.4935,0.001262,112771,Volatile Underdog
+x-bow,0.4956,0.005049,110204,Volatile Underdog
+goblin-drill,0.4728,0.002056,107497,Volatile Underdog
+rascals,0.5234,0.002031,105048,High Risk Power
+skeleton-barrel,0.4725,0.000882,104552,Stable Underperformer
+elixir-golem,0.4835,0.0018,103352,Volatile Underdog
+berserker,0.493,0.00115,100046,Volatile Underdog
+lava-hound,0.5142,0.002535,99547,High Risk Power
+giant-snowball,0.4889,0.001021,98064,Volatile Underdog
+cannoneer,0.4982,0.000602,97800,Stable Underperformer
+royal-hogs,0.5113,0.002134,94358,High Risk Power
+ram-rider,0.4864,0.00135,92674,Volatile Underdog
+cannon-cart,0.5299,0.001561,92422,High Risk Power
+bats-ev1,0.5042,0.001049,91652,High Risk Power
+furnace-ev1,0.4972,0.000766,90398,Stable Underperformer
+lumberjack,0.4908,0.001126,88936,Volatile Underdog
+giant-skeleton,0.4863,0.000928,87965,Stable Underperformer
+hunter-ev1,0.5019,0.002105,87800,High Risk Power
+mega-knight,0.469,0.001021,86693,Volatile Underdog
+elite-barbarians,0.4789,0.000852,86535,Stable Underperformer
+battle-healer,0.5095,0.002074,86141,High Risk Power
+goblin-demolisher,0.4922,0.002019,82187,Volatile Underdog
+monk,0.4939,0.003033,81715,Volatile Underdog
+baby-dragon,0.4834,0.000762,81102,Stable Underperformer
+royal-ghost,0.5142,0.001437,77276,High Risk Power
+mirror,0.4404,0.000582,75482,Stable Underperformer
+witch,0.4428,0.000995,71193,Volatile Underdog
+ice-spirit-ev1,0.4778,0.001894,68838,Volatile Underdog
+goblins,0.4879,0.001959,68165,Volatile Underdog
+bomber,0.4787,0.001153,67720,Volatile Underdog
+bomber-ev1,0.5,0.001785,64877,High Risk Power
+royal-recruits,0.5015,0.002172,64599,High Risk Power
+wizard,0.4468,0.001198,63126,Volatile Underdog
+barbarians-ev1,0.5027,0.001341,62446,High Risk Power
+royal-chef,0.4756,0.001326,62425,Volatile Underdog
+spear-goblins,0.4903,0.001289,62425,Volatile Underdog
+goblin-curse,0.487,0.002371,58874,Volatile Underdog
+battle-ram,0.5052,0.001427,51495,High Risk Power
+electro-giant,0.4836,0.002167,51275,Volatile Underdog
+furnace,0.4775,0.001242,50229,Volatile Underdog
+goblinstein,0.5093,0.001331,49125,High Risk Power
+skeleton-dragons,0.509,0.002071,47462,High Risk Power
+goblin-cage,0.4958,0.002294,45111,Volatile Underdog
+goblin-giant-ev1,0.5131,0.002468,41772,High Risk Power
+clone,0.4625,0.001496,40310,Volatile Underdog
+spirit-empress,0.5106,0.002575,39647,High Risk Power
+little-prince,0.47,0.001434,31217,Volatile Underdog
+archers,0.465,0.001731,30495,Volatile Underdog
+void,0.4932,0.004343,27759,Volatile Underdog
+executioner,0.4379,0.001696,27523,Volatile Underdog
+goblin-drill-ev1,0.496,0.005412,23417,Volatile Underdog
+royal-giant,0.4915,0.002072,22514,Volatile Underdog
+barbarians,0.4686,0.001802,18026,Volatile Underdog
+phoenix,0.5058,0.002579,17532,High Risk Power
+goblin-machine,0.4813,0.00558,9210,Volatile Underdog
+mortar,0.4949,0.005064,9126,Volatile Underdog
+goblin-giant,0.4159,0.00831,5093,Volatile Underdog
+electro-dragon,0.4046,0.007837,4761,Volatile Underdog
+barbarian-hut,0.4524,0.011297,3116,Volatile Underdog
+rune-giant,0.424,0.014112,1470,Volatile Underdog
